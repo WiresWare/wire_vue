@@ -12,6 +12,9 @@ class CountMiddleware implements IWireMiddleware {
       localStorage.setItem(LocalKeys.COUNT, nextValue);
     }
   }
+  onDataError(error: Error, key: string, value: any): void {
+    console.error('> CountMiddleware -> onDataError:', error, key, value);
+  }
 }
 
 export default CountMiddleware;

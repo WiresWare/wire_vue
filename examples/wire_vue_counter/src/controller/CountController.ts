@@ -11,7 +11,7 @@ export default {
     });
     Wire.add(scope, Signals.INCREASE, () => {
       console.log('> CountController -> Signals.INCREASE');
-      Wire.data(DataKeys.COUNT, (value: number) => {
+      Wire.data<number>(DataKeys.COUNT, (value) => {
         const result = (value ?? 0) + 1;
         console.log('> \t result:', result);
         return result;
